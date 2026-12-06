@@ -18,3 +18,8 @@ __pycache__/
 
 # Temporary application backup
 app/app_backup.py
+
+# Allow validated public raster products
+!/web/public/data/raster_grid/**/*.tif
+!/web/public/data/rasters/**/*.tif
+!/web/public/data/raster_masks/**/*.bin.gz

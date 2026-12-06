@@ -1,0 +1,369 @@
+
+
+/* =========================================
+   AGriorbital Lab — Foundation styles
+   ========================================= */
+
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: #203a32;
+    background: #f4f7f3;
+
+    --forest: #063d26;
+    --green: #087d23;
+    --sage: #91c4aa;
+    --border: #dce5df;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+/* Application header */
+
+.app-header {
+    height: 76px;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: white;
+}
+
+.brand-name {
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: 0.3px;
+}
+
+.brand-subtitle {
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+/* Three-column dashboard */
+
+.workspace {
+    display: grid;
+
+    grid-template-columns:
+        270px minmax(0, 1fr) 320px;
+
+    grid-template-rows: minmax(0, 1fr);
+
+    height: calc(100dvh - 126px);
+    width: 100%;
+}
+
+/* Sidebar and analytical panel */
+
+.sidebar,
+.analytics-panel {
+    background: white;
+    padding: 22px;
+    overflow-y: auto;
+    min-width: 0;
+    min-height: 0;
+}
+
+.sidebar {
+    border-right: 1px solid var(--border);
+}
+
+.analytics-panel {
+    border-left: 1px solid var(--border);
+}
+
+/* Interactive map */
+
+#map {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    z-index: 0;
+}
+
+/* Typography */
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--green);
+}
+
+h2 {
+    margin-top: 12px;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: #65766d;
+}
+
+/* Data loading status */
+
+#data-status {
+    margin-top: 24px;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: #f3f6f4;
+    color: var(--green);
+    font-size: 12px;
+}
+
+
+/* AgriOrbital visual identity */
+
+:root {
+    --forest: #063d26;
+    --green: #087d23;
+    --sage: #91c4aa;
+    --leaf: #55b50c;
+    --border: #dce5df;
+}
+
+.app-header {
+    background: #ffffff;
+    color: var(--forest);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-logo {
+    width: 105px;
+    height: 68px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 21px;
+    color: var(--forest);
+}
+
+.brand-subtitle {
+    color: #65766d;
+}
+
+/* Workspace navigation */
+
+.workspace-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 50px;
+    padding: 6px 16px;
+    background: #f4f7f3;
+    border-bottom: 1px solid var(--border);
+}
+
+.workspace-tab {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--forest);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.workspace-tab.active {
+    background: var(--forest);
+    color: white;
+}
+
+.workspace-tab:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* Dashboard layout */
+
+.workspace {
+    height: calc(100dvh - 126px);
+    grid-template-columns:
+        270px minmax(0, 1fr) 320px;
+}
+
+.workspace.sidebar-collapsed {
+    grid-template-columns:
+        minmax(0, 1fr) 320px;
+}
+
+.sidebar-collapsed .sidebar {
+    display: none;
+}
+
+/* Map and form controls */
+
+.sidebar label,
+.control-heading {
+    display: block;
+    margin: 22px 0 8px;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1px;
+    color: #65766d;
+}
+
+.sidebar input:not([type="checkbox"]),
+.sidebar select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 7px;
+    border: 1px solid #cedbd1;
+    border-radius: 5px;
+    background: #ffffff;
+    color: var(--forest);
+    font: inherit;
+    font-size: 13px;
+}
+
+.sidebar input:focus,
+.sidebar select:focus {
+    outline: 2px solid var(--sage);
+    outline-offset: 1px;
+}
+
+.sidebar .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0;
+    margin: 12px 0;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--green);
+}
+
+.control-button {
+    padding: 9px 13px;
+    border: 1px solid #cedbd1;
+    border-radius: 5px;
+    background: #ffffff;
+    color: var(--forest);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.control-button:hover {
+    background: #edf4ed;
+}
+
+#reset-map {
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* Watershed analytics */
+
+.information-row {
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0ed;
+    font-size: 14px;
+}
+
+.information-row small {
+    display: block;
+    color: #65766d;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.area-card {
+    margin: 20px 0;
+    padding: 16px;
+    background: #f0f6ef;
+    border: 1px solid #dfebdc;
+    border-radius: 8px;
+}
+
+.area-card small {
+    color: #65766d;
+    font-size: 11px;
+}
+
+.area-card h2 {
+    margin: 7px 0 0;
+    font-size: 27px;
+    color: var(--forest);
+}
+
+.quality-warning {
+    padding: 12px;
+    margin: 14px 0;
+    background: #faf3e7;
+    border: 1px solid #e9d9b9;
+    border-radius: 5px;
+    color: #805b25;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.source-note {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+
+    .workspace,
+    .workspace.sidebar-collapsed {
+        height: auto;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .workspace-navigation {
+        overflow-x: auto;
+        justify-content: flex-start;
+    }
+
+    .workspace-tab {
+        white-space: nowrap;
+    }
+
+    .brand-logo {
+        width: 72px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    #map {
+        height: 65dvh;
+    }
+}

@@ -1,0 +1,298 @@
+/* Brand header and agricultural workspaces. Loaded after the existing styles. */
+#app .app-header { border-top: 5px solid #087d23; border-bottom: 1px solid #dce5df; background: #fff; }
+#app .workspace-navigation { background: #063d26; border-bottom: 3px solid #55b50c; }
+#app .workspace-navigation .workspace-tab { color: #e2f0e5; }
+#app .workspace-navigation .workspace-tab:hover { background: #145437; }
+#app .workspace-navigation .workspace-tab.active { background: #e6f2e6; color: #063d26; font-weight: 650; }
+#agriculture-analysis { border-top: 3px solid #087d23; margin-top: 24px; padding-top: 12px; }
+#agriculture-analysis h3 { font-size: 17px; margin: 8px 0 14px; color: #063d26; }
+#agriculture-analysis h4 { font-size: 13px; margin: 22px 0 9px; color: #063d26; }
+.ag-metrics { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.ag-metric { background:#f0f6ef;border:1px solid #dce5df;border-radius:7px;padding:10px;min-width:0; }
+.ag-metric small { display:block;color:#65766d;font-size:11px;margin-bottom:5px; }
+.ag-metric strong { display:block;font-size:15px;color:#063d26;overflow-wrap:anywhere; }
+.ag-bar { margin:10px 0; }
+.ag-bar>div:first-child { display:flex;gap:6px;justify-content:space-between;font-size:11px; }
+.ag-bar b { white-space:nowrap;font-weight:600; }
+.ag-track { height:8px;background:#edf1ed;border-radius:4px;overflow:hidden;margin-top:4px; }
+.ag-track i { display:block;height:100%;border-radius:4px; }
+.ag-table { width:100%;border-collapse:collapse;font-size:11px; }
+.ag-table td,.ag-table th { text-align:left;padding:7px 3px;border-bottom:1px solid #e2e9e2; }
+.ag-downloads { display:grid;gap:7px; }
+.ag-downloads button { text-align:left; }
+.ag-downloads button:disabled { opacity:.55;cursor:not-allowed; }
+.ag-legend { display:flex;align-items:center;gap:7px;margin:8px 0;font-size:11px; }
+.ag-legend i { width:13px;height:13px;flex-shrink:0;border:1px solid #7774; }
+.ag-legend span { flex:1; }
+#agriculture-controls { margin-top:16px; }
+
+/* Landscape composition and native-grid raster products */
+.ag-donut { display:grid;gap:5px;justify-items:center; }
+.ag-donut svg { width: min(100%,210px);height:auto;overflow:visible; }
+.ag-donut-value { font-size:17px;font-weight:700;fill:#063d26; }
+.ag-donut-label { font-size:10px;fill:#65766d; }
+.ag-donut-legend { width:100%; }
+.ag-raster-link:not([hidden]) { display:block;text-decoration:none;text-align:center;margin:10px 0;background:#063d26;color:white; }
+.ag-raster-link:not([hidden]):hover { background:#087d23; }
+#ag-raster-legend { max-height:220px;overflow:auto; }
+/* Crop the emblem in the original full logo without changing the asset. */
+#app .brand-emblem { position:relative;width:52px;height:52px;flex:0 0 52px;overflow:hidden;mix-blend-mode:multiply; }
+#app .brand-emblem .brand-logo { position:absolute;width:136px;height:auto;max-width:none;left:-42px;top:-6px;object-fit:contain; }
+#app .brand { gap:12px; }
+
+/* Unified navigation header and wider statistics panel. */
+#app .app-header {
+    height: 78px;
+    padding: 0 18px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    background: #063d26;
+    border-top: 4px solid #55b50c;
+    border-bottom: 3px solid #087d23;
+    box-sizing: border-box;
+}
+#app .app-header .brand {
+    align-self: stretch;
+    flex: 0 0 auto;
+    gap: 12px;
+    padding: 0 20px;
+    background: #f4f8f3;
+    border-right: 1px solid #87b292;
+}
+#app .brand-emblem {
+    position: relative;
+    display: block;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    overflow: hidden;
+    background: #f4f8f3;
+    mix-blend-mode: multiply;
+}
+/* Display only the emblem from the 1536 x 1024 source image. */
+#app .brand-emblem .brand-logo {
+    position: absolute;
+    display: block;
+    width: 156px;
+    height: 104px;
+    max-width: none;
+    left: -49px;
+    top: -8px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+#app .brand-name { color: #063d26; font-size: 19px; white-space: nowrap; }
+#app .brand-subtitle { color: #4f6b59; font-size: 12px; white-space: nowrap; }
+#app .app-header .workspace-navigation {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    justify-content: flex-start;
+    background: transparent;
+    padding: 0;
+    border: 0;
+    gap: 5px;
+    overflow-x: auto;
+}
+#app .workspace-navigation .workspace-tab {
+    white-space: nowrap;
+    font-weight: 550;
+    padding: 11px 14px;
+    color: #e3f2e5;
+}
+#app .workspace-navigation .workspace-tab.active {
+    background: #e6f3df;
+    color: #063d26;
+    box-shadow: inset 0 -3px #55b50c;
+}
+#app .app-header #sidebar-toggle {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: #fff;
+    background: #145437;
+    border-color: #72a382;
+    white-space: nowrap;
+}
+#app .app-header #sidebar-toggle:hover { background: #246949; }
+#app .workspace {
+    height: calc(100dvh - 78px);
+    grid-template-columns: 250px minmax(0,1fr) clamp(360px,28vw,480px);
+    grid-template-rows: minmax(0,1fr);
+}
+#app .workspace.sidebar-collapsed {
+    grid-template-columns: minmax(0,1fr) clamp(360px,28vw,480px);
+}
+#app .sidebar, #app .analytics-panel { min-width: 0; min-height: 0; overflow-y: auto; }
+#app .analytics-panel { padding: 22px 24px; background: #fbfdfb; }
+#app .analytics-panel .eyebrow {
+    display: block;
+    color: #fff;
+    background: #063d26;
+    margin: -22px -24px 18px;
+    padding: 13px 24px;
+    letter-spacing: 1px;
+}
+#app .analytics-panel .information-row { font-size: 14px; }
+#app .analytics-panel .ag-metric { padding: 14px; }
+#app .analytics-panel .ag-metric strong { font-size: 18px; }
+#app .ag-table { font-size: 12px; }
+#app .ag-table td, #app .ag-table th { padding: 9px 4px; }
+#app .ag-donut { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items:center; gap: 12px; }
+#app .ag-donut svg { width: 100%; max-width: 210px; }
+#app .ag-donut-legend .ag-legend { flex-wrap: wrap; gap: 5px; }
+#app .ag-donut-legend .ag-legend span { min-width: 55px; }
+#ag-raster-panel { margin-top: 18px; border: 1px solid #dce5df; background: #f0f6ef; border-radius: 8px; padding: 14px; }
+#ag-raster-panel h4 { margin: 0; color: #063d26; font-size: 14px; }
+#app [hidden] { display: none !important; }
+@media (max-width: 900px) {
+    #app .app-header { height: auto; min-height: 78px; flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+    #app .app-header .brand { padding: 5px 12px; border-radius: 5px; }
+    #app .app-header .workspace-navigation { flex: 1 0 100%; order: 3; }
+    #app .workspace, #app .workspace.sidebar-collapsed { height: auto; grid-template-columns: minmax(0,1fr); grid-template-rows: auto; }
+    #app #map { height: 65dvh; }
+    #app .sidebar, #app .analytics-panel { overflow: visible; }
+}
+@media (max-width: 450px) {
+    #app .ag-donut { grid-template-columns: 1fr; }
+    #app .brand-name { font-size: 16px; }
+    #app .app-header .brand { gap: 8px; padding: 4px 6px; }
+    #app .app-header #sidebar-toggle { font-size: 11px; padding: 7px; }
+}
+
+
+/* Final unified header */
+
+#app .app-header {
+    background: #063d26;
+    border-top: 4px solid #55b50c;
+    border-bottom: 3px solid #087d23;
+    gap: 18px;
+}
+
+#app .app-header > .brand {
+    background: #eaf3e7;
+    padding: 0 20px;
+    gap: 12px;
+}
+
+/* Isolate the emblem from the original logo */
+
+#app .brand-mark {
+    display: block;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+
+    background-size: 158px auto;
+    background-position: -50px -8px;
+    background-repeat: no-repeat;
+
+    mix-blend-mode: multiply;
+}
+
+#app .brand-name {
+    color: #063d26;
+    font-weight: 700;
+}
+
+#app .brand-subtitle {
+    color: #4f6b59;
+}
+
+#app .app-header > .workspace-navigation {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    align-items: center;
+
+    height: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    gap: 8px;
+}
+
+#app .workspace-tab.active {
+    background: #eaf3e7;
+    color: #063d26;
+}
+
+@media (min-width: 901px) {
+
+    html, body, #app {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    #app .app-header {
+        height: 78px;
+        flex-wrap: nowrap;
+    }
+
+    #app .workspace {
+        height: calc(100dvh - 78px);
+    }
+
+    #app .sidebar,
+    #app .analytics-panel {
+        overflow-y: auto;
+    }
+}
+
+
+/* Expanded sidebar and balanced dashboard */
+
+@media (min-width: 1200px) {
+
+    #app .workspace {
+        grid-template-columns:
+            clamp(290px, 20vw, 330px)
+            minmax(0, 1fr)
+            clamp(360px, 28vw, 480px);
+    }
+
+    #app .workspace.sidebar-collapsed {
+        grid-template-columns:
+            minmax(0, 1fr)
+            clamp(360px, 28vw, 480px);
+    }
+}
+
+/* Match both analytical panels */
+
+#app .sidebar {
+    background: #f8faf7;
+    padding: 24px;
+    border-right: 1px solid #dce5df;
+}
+
+#app .sidebar > .eyebrow {
+    display: block;
+
+    margin: -24px -24px 22px;
+    padding: 14px 24px;
+
+    background: #063d26;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1.2px;
+}
+
+#app .sidebar select,
+#app .sidebar input:not([type="checkbox"]) {
+    min-height: 42px;
+    border-radius: 6px;
+}
+
+#app .sidebar .checkbox-label {
+    line-height: 1.6;
+}
+
+#app .sidebar .control-heading {
+    padding-bottom: 8px;
+    border-bottom: 1px solid #dce5df;
+}
