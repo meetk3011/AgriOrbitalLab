@@ -1,0 +1,87 @@
+
+name: Deploy AgriOrbital Lab
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+
+  build:
+
+    name: Build Watershed Intelligence
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: watershed-intelligence/web
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: watershed-intelligence/web/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Validate publication datasets
+        run: |
+          test -f dist/index.html
+          test -f dist/data/watersheds/search_index.json
+          test -f dist/data/raster_masks/manifest.json
+          test -f dist/data/raster_grid/2024/manifest.json
+          test -f dist/data/raster_grid/2025/manifest.json
+
+          test "$(find dist/data/raster_grid -name '*.tif' | wc -l)" -eq 369
+          test "$(find dist/data/raster_masks -name '*.bin.gz' | wc -l)" -eq 1227
+
+          du -sh dist
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload publication artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: watershed-intelligence/web/dist
+
+  deploy:
+
+    name: Publish Watershed Intelligence
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
