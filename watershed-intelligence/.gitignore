@@ -1,0 +1,20 @@
+# Database backups
+database/backups/
+*.backup
+*.dump
+
+# Spatial datasets
+data/raw/
+data/processed/
+data/outputs/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Credentials
+.env
+.env.*
+
+# Temporary application backup
+app/app_backup.py

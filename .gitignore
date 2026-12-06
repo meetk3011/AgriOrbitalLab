@@ -1,0 +1,51 @@
+
+# Archived projects
+/watershed-intelligence-vite/
+
+# GIS data
+**/data/raw/
+**/data/processed/
+**/data/outputs/
+*.tif
+*.tiff
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.zip
+
+# Database backups
+**/database/backups/
+*.backup
+*.dump
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+.pgpass
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# JavaScript
+node_modules/
+dist/
+
+# Backup and temporary files
+*_backup.py
+*.tmp
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
